@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do Boards</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>ASSIGNMENTS</h1>
+    <p><small class="hint">A compilation of four assignments comprising; Markrtplaces for domain names, programming languages for both frontend and backend, frameworks and webhosts</small></p>
+
+    <div class="container">
+        <!-- Section 1 -->
+        <div class="todo" data-id="0">
+            <input class="title fixed-title" value="10 MARKETPLACES FOR DOMAIN NAMES" readonly />
+            <div class="list">
+                <div class="option"><a class="task-link" href="https://sedo.com/" target="_blank" rel="noopener noreferrer">Sedo — sedo.com</a></div>
+                <div class="option"><a class="task-link" href="https://www.afternic.com/" target="_blank" rel="noopener noreferrer">Afternic — afternic.com</a></div>
+                <div class="option"><a class="task-link" href="https://www.flippa.com/" target="_blank" rel="noopener noreferrer">Flippa — flippa.com</a></div>
+                <div class="option"><a class="task-link" href="https://dan.com/" target="_blank" rel="noopener noreferrer">DAN — dan.com</a></div>
+                <div class="option"><a class="task-link" href="https://www.epik.com/" target="_blank" rel="noopener noreferrer">Epik Marketplace — epik.com</a></div>
+                <div class="option"><a class="task-link" href="https://www.namecheap.com/domains/marketplace/" target="_blank" rel="noopener noreferrer">Namecheap Marketplace — namecheap.com</a></div>
+                <div class="option"><a class="task-link" href="https://www.dynadot.com/marketplace/" target="_blank" rel="noopener noreferrer">Dynadot Marketplace — dynadot.com</a></div>
+                <div class="option"><a class="task-link" href="https://www.brandbucket.com/" target="_blank" rel="noopener noreferrer">BrandBucket — brandbucket.com</a></div>
+                <div class="option"><a class="task-link" href="https://www.squadhelp.com/" target="_blank" rel="noopener noreferrer">Squadhelp — squadhelp.com</a></div>
+                <div class="option"><a class="task-link" href="https://www.hugedomains.com/" target="_blank" rel="noopener noreferrer">HugeDomains — hugedomains.com</a></div>
+            </div>
+            
+        </div>
+
+        <!-- Section 2 -->
+        <div class="todo" data-id="1">
+            <input class="title fixed-title" value="10 PROGRAMMING LANGUAGES" readonly />
+            <div class="list">
+                <div class="indicator">Frontend</div>
+                <div class="option"><span class="fixed-task">JavaScript</span></div>
+                <div class="option"><span class="fixed-task">TypeScript</span></div>
+                <div class="option"><span class="fixed-task">Dart</span></div>
+                <div class="option"><span class="fixed-task">Elm</span></div>
+                <div class="option"><span class="fixed-task">Kotlin</span></div>
+                <div class="indicator">Backend</div>
+                <div class="option"><span class="fixed-task">Python</span></div>
+                <div class="option"><span class="fixed-task">Java</span></div>
+                <div class="option"><span class="fixed-task">C#</span></div>
+                <div class="option"><span class="fixed-task">Go</span></div>
+                <div class="option"><span class="fixed-task">PHP</span></div>
+            </div>
+            
+        </div>
+
+        <!-- Section 3 -->
+        <div class="todo" data-id="2">
+            <input class="title fixed-title" value="10 FRAMEWORKS" readonly />
+            <div class="list">
+                <div class="indicator">Frontend</div>
+                <div class="option"><span class="fixed-task">React</span></div>
+                <div class="option"><span class="fixed-task">Angular</span></div>
+                <div class="option"><span class="fixed-task">Vue.js</span></div>
+                <div class="option"><span class="fixed-task">Svelte</span></div>
+                <div class="option"><span class="fixed-task">Ember.js</span></div>
+                <div class="indicator">Backend</div>
+                <div class="option"><span class="fixed-task">Express</span></div>
+                <div class="option"><span class="fixed-task">Django</span></div>
+                <div class="option"><span class="fixed-task">Flask</span></div>
+                <div class="option"><span class="fixed-task">Ruby on Rails</span></div>
+                <div class="option"><span class="fixed-task">Spring</span></div>
+            </div>
+            
+        </div>
+
+        <!-- Section 4 -->
+        <div class="todo" data-id="3">
+            <input class="title fixed-title" value="10 WEBHOSTS" readonly />
+            <div class="list">
+                <div class="option"><span class="fixed-task">Bluehost</span></div>
+                <div class="option"><span class="fixed-task">SiteGround</span></div>
+                <div class="option"><span class="fixed-task">HostGator</span></div>
+                <div class="option"><span class="fixed-task">DreamHost</span></div>
+                <div class="option"><span class="fixed-task">A2 Hosting</span></div>
+                <div class="option"><span class="fixed-task">InMotion Hosting</span></div>
+                <div class="option"><span class="fixed-task">Hostinger</span></div>
+                <div class="option"><span class="fixed-task">Namecheap</span></div>
+                <div class="option"><span class="fixed-task">Liquid Web</span></div>
+                <div class="option"><span class="fixed-task">WP Engine</span></div>
+            </div>
+            
+        </div>
+    </div>
+
+    <script>
+        // Simple per-section persistence in localStorage
+        document.addEventListener('DOMContentLoaded', ()=>{
+            document.querySelectorAll('.todo').forEach((sec, idx)=>{
+                    sec.dataset.id = idx;
+                    loadSection(idx);
+                });
+        });
+
+        function saveSection(idx){
+            const sec = document.querySelector(`.todo[data-id="${idx}"]`);
+            const titleEl = sec.querySelector('.title');
+            // If section title is readonly (fixed section), do not save/modify it
+            if(titleEl && titleEl.readOnly){
+                // small flash to signal it's fixed
+                titleEl.style.outline = '2px solid rgba(0,120,212,0.18)';
+                setTimeout(()=> titleEl.style.outline = '', 800);
+                return;
+            }
+
+            const title = titleEl ? titleEl.value : '';
+            const tasks = Array.from(sec.querySelectorAll('.option')).map(opt=>{
+                const chk = opt.querySelector('input[type="checkbox"]');
+                const inputTask = opt.querySelector('.task');
+                return {
+                    checked: !!(chk && chk.checked),
+                    text: inputTask && inputTask.tagName === 'INPUT' ? inputTask.value : (opt.querySelector('a') ? opt.querySelector('a').textContent.trim() : '')
+                };
+            });
+            localStorage.setItem('todo-'+idx, JSON.stringify({title,tasks}));
+            // small visual confirmation
+            if(titleEl){
+                titleEl.style.outline = '2px solid rgba(0,120,212,0.18)';
+                setTimeout(()=> titleEl.style.outline = '', 800);
+            }
+        }
+
+        function clearSection(idx){
+            const sec = document.querySelector(`.todo[data-id="${idx}"]`);
+            const titleEl = sec.querySelector('.title');
+            // If section is fixed, do not clear it
+            if(titleEl && titleEl.readOnly){
+                // flash to indicate fixed
+                titleEl.style.outline = '2px solid rgba(0,120,212,0.18)';
+                setTimeout(()=> titleEl.style.outline = '', 800);
+                return;
+            }
+
+            // Clear editable title
+            if(titleEl){
+                titleEl.value = '';
+            }
+            sec.querySelectorAll('.option').forEach((opt,i)=>{
+                const chk = opt.querySelector('input[type="checkbox"]');
+                if(chk) chk.checked = false;
+                const taskInput = opt.querySelector('.task');
+                if(taskInput && taskInput.tagName === 'INPUT'){
+                    taskInput.value = '';
+                    taskInput.placeholder = 'Task '+(i+1);
+                }
+            });
+            localStorage.removeItem('todo-'+idx);
+        }
+
+        function loadSection(idx){
+            const raw = localStorage.getItem('todo-'+idx);
+            if(!raw) return;
+            try{
+                const obj = JSON.parse(raw);
+                const sec = document.querySelector(`.todo[data-id="${idx}"]`);
+                const titleEl = sec.querySelector('.title');
+                // Do not overwrite fixed (readonly) titles
+                if(!titleEl.readOnly){
+                    titleEl.value = obj.title || '';
+                }
+                obj.tasks && obj.tasks.forEach((t,i)=>{
+                    const opt = sec.querySelectorAll('.option')[i];
+                    if(opt){
+                        opt.querySelector('input[type="checkbox"]').checked = !!t.checked;
+                        opt.querySelector('.task').value = t.text || '';
+                    }
+                });
+            }catch(e){console.error('Failed to load section', e)}
+        }
+    </script>
+</body>
+</html>

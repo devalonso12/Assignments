@@ -1,0 +1,105 @@
+:root{
+    --accent:#2e8b3a; /* green accent */
+    --accent-strong:#1f6f2d;
+    --body-gradient: linear-gradient(135deg,#8ee07a 0%, #fff08a 100%);
+    --card-gradient: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(250,255,230,0.92));
+}
+
+body{
+    font-family:Segoe UI, Roboto, Arial, sans-serif;
+    background:var(--body-gradient);
+    background-attachment:fixed;
+    margin:0;color:#08330b;
+}
+
+/* page wrapper: center content and limit width to a standard website width */
+.page{
+    max-width:1100px;
+    margin:24px auto;
+    padding:28px 20px;
+    box-sizing:border-box;
+}
+
+h1{margin:0 0 18px;font-weight:700;color:var(--accent-strong)}
+
+.container{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+
+/* make cards consistent height for visual balance */
+.todo{min-height:260px;display:flex;flex-direction:column}
+.list{flex:1;display:flex;flex-direction:column;justify-content:flex-start}
+
+.todo{
+    position:relative;
+    background:var(--card-gradient);
+    padding:14px;border-radius:12px;overflow:hidden;
+    box-shadow:0 8px 20px rgba(20,40,20,0.08);
+    border:1px solid rgba(255,255,255,0.6);
+}
+
+/* subtle color stripe on top of each card blending green→yellow */
+.todo::before{
+    content:'';position:absolute;left:0;right:0;top:0;height:6px;
+    background:linear-gradient(90deg,#4caf50 0%, #ffeb3b 100%);
+    border-top-left-radius:12px;border-top-right-radius:12px;
+}
+
+.title{width:100%;padding:10px 12px;font-size:1.02rem;border:1px solid rgba(6,30,6,0.06);border-radius:8px;margin-bottom:12px;background:rgba(255,255,255,0.95)}
+
+.option{display:flex;align-items:center;gap:8px;padding:6px 0}
+.option input[type="checkbox"]{width:18px;height:18px;accent-color:var(--accent)}
+
+.task{flex:1;padding:8px 10px;border:1px solid rgba(6,30,6,0.04);border-radius:6px;background:rgba(255,255,255,0.95)}
+
+.footer{display:flex;gap:8px;align-items:center;margin-top:12px}
+
+.btn{padding:8px 10px;border-radius:8px;border:none;color:#fff;background:var(--accent);cursor:pointer}
+.btn:hover{background:var(--accent-strong)}
+.btn.secondary{background:rgba(0,0,0,0.45)}
+
+small.hint{color:#08330b}
+
+/* fixed title style for first section */
+.fixed-title{
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:0.6px;
+    background:transparent !important;
+    border:none !important;
+    cursor:default;
+}
+
+/* readonly task appearance for fixed language entries */
+.fixed-task{
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.4px;
+    background:transparent !important;
+    border:none !important;
+    cursor:default;
+    padding:6px 8px;
+    box-sizing:border-box;
+}
+
+/* style for links placed in fixed section */
+.task-link{display:block;padding:8px 10px;border-radius:6px;background:rgba(255,255,255,0.7);color:var(--accent-strong);text-decoration:none;font-weight:700}
+.task-link:hover{background:rgba(255,255,255,0.95);text-decoration:underline}
+
+/* indicator labels inside lists */
+.indicator{
+    display:block;
+    font-weight:700;
+    text-transform:uppercase;
+    color:var(--accent-strong);
+    font-size:0.85rem;
+    margin:8px 0 6px;
+    padding-left:6px;
+    letter-spacing:0.4px;
+}
+
+/* responsive tweaks */
+@media (max-width:520px){
+    .page{padding:16px}
+    h1{font-size:1.2rem}
+    .container{grid-template-columns:1fr}
+    .todo{min-height:auto}
+}
